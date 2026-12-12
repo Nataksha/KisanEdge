@@ -1,189 +1,169 @@
-<div align="center">
-
 # 🌾 KisanEdge
 
-### Empowering Indian Farmers with Smart Agricultural Counselling
+### Smart Agricultural Counselling & Farmer Support Platform
 
-A full-stack agricultural counselling platform that connects farmers with agricultural experts through secure enrollment, KYC verification, online payments, and consultation scheduling.
+A full-stack agricultural counselling platform connecting farmers with agricultural experts through secure enrollment, KYC verification, online payments and consultation scheduling.
 
-<br>
+<div align="center">
 
-![React](https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-Express-339933?style=for-the-badge\&logo=node.js\&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)
-![Razorpay](https://img.shields.io/badge/Razorpay-0C2451?style=for-the-badge\&logo=razorpay\&logoColor=white)
-
-<br>
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
 </div>
 
 ---
 
-# 📖 Overview
+## 📌 Overview
 
-KisanEdge is a full-stack web platform designed to bridge the gap between farmers and agricultural experts.
+KisanEdge is a full-stack web application designed to bridge the gap between farmers and agricultural experts.
 
-The platform enables farmers to:
+The platform provides farmers with access to agricultural counselling services through a structured digital enrollment and consultation process.
 
-* Browse counselling plans
-* Complete KYC verification
-* Upload land documents securely
-* Purchase plans using Razorpay
-* Schedule consultation callbacks
-* Track their purchase history
+It simplifies the process of exploring counselling plans, completing identity verification, making online payments and requesting consultations.
 
-Administrators can manage farmers, callback requests, purchases, and analytics from a centralized dashboard.
+The platform also provides administrators with a centralized dashboard to manage farmers, purchases, callback requests and business analytics.
 
----
+## ✨ Key Features
 
-# ✨ Features
+### 👨‍🌾 Farmer Portal
 
-## 👨‍🌾 Farmer Portal
+- 🔐 **Secure Authentication:** User authentication using Clerk.
+- 📦 **Counselling Plans:** Explore available agricultural counselling plans.
+- 📄 **KYC Verification:** Upload land and verification documents.
+- 💳 **Online Payments:** Secure payment processing through Razorpay.
+- 📞 **Consultation Scheduling:** Request callbacks from agricultural experts.
+- 🛒 **Purchase History:** Track previous plan purchases and enrollment details.
 
-* 🔐 Clerk Authentication
-* 📦 Counselling Plan Explorer
-* 📄 KYC Document Upload
-* 💳 Razorpay Payment Gateway
-* 📞 Consultation Callback Requests
-* 🛒 Purchase History Tracking
+### 🛡️ Admin Dashboard
 
-## 🛡️ Admin Dashboard
-
-* 🔑 JWT Authentication
-* 📊 Revenue Analytics
-* 👥 Farmer Management
-* 📞 Callback Management
-* 💰 Purchase Monitoring
-* 📈 Sales Reports
+- 🔑 **Admin Authentication:** JWT-based authentication.
+- 👥 **Farmer Management:** Manage registered farmer information.
+- 📊 **Revenue Analytics:** Monitor revenue and business performance.
+- 📞 **Callback Management:** View and manage consultation requests.
+- 💰 **Purchase Monitoring:** Track farmer purchases and payments.
+- 📈 **Sales Reports:** Access sales and enrollment information.
 
 ---
 
-# 🏗️ System Architecture
+## 🖥️ Application Screenshots
 
-```mermaid
-graph LR
+### Farmer Portal
 
-A[Farmer Portal<br/>React + Vite]
-B[Admin Dashboard<br/>React + Vite]
+#### Homepage
 
-C[Express Backend]
+![KisanEdge Homepage](screenshots/homepage.png)
 
-D[(MongoDB Atlas)]
-E[(GridFS)]
-F[Razorpay]
-G[Clerk]
+#### Counselling Plans
 
-A --> C
-B --> C
+![Counselling Plans](screenshots/counselling-plans.png)
 
-C --> D
-C --> E
-C --> F
-C --> G
-```
+#### KYC Verification
+
+![KYC Verification](screenshots/kyc-verification.png)
+
+#### Payment Interface
+
+![Payment Interface](screenshots/payment.png)
+
+### Admin Dashboard
+
+#### Admin Overview
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+*Add your actual application screenshots to the screenshots folder using the filenames above.*
 
 ---
 
-# 🔄 User Flow
+## 🏗️ System Architecture
+
+KisanEdge follows a full-stack architecture connecting the farmer portal and admin dashboard to a centralized backend.
 
 ```mermaid
 flowchart TD
+    A[Farmer Portal - React + Vite]
+    B[Admin Dashboard - React + Vite]
+    C[Express.js Backend]
+    D[(MongoDB Atlas)]
+    E[MongoDB GridFS]
+    F[Razorpay Payment Gateway]
+    G[Clerk Authentication]
+    H[JWT Authentication]
 
-A[Visit Platform]
-B[Sign Up/Login]
-C[Browse Plans]
-D[Upload KYC Documents]
-E[Make Payment]
-F[Enrollment Success]
-G[Request Callback]
-H[Agricultural Expert Consultation]
-
-A --> B
-B --> C
-C --> D
-D --> E
-E --> F
-F --> G
-G --> H
+    A --> C
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    A --> G
+    B --> H
 ```
 
----
-
-# 💳 Enrollment & Payment Flow
+## 🔄 Farmer Enrollment Workflow
 
 ```mermaid
-sequenceDiagram
+flowchart TD
+    A[Visit KisanEdge]
+    B[Sign Up / Login]
+    C[Explore Counselling Plans]
+    D[Upload KYC Documents]
+    E[Select and Purchase Plan]
+    F[Complete Razorpay Payment]
+    G[Enrollment Confirmation]
+    H[Request Consultation Callback]
+    I[Connect with Agricultural Expert]
 
-participant Farmer
-participant Frontend
-participant Backend
-participant Razorpay
-participant MongoDB
-
-Farmer->>Frontend: Select Plan
-
-Frontend->>Backend: Submit Enrollment
-
-Backend->>MongoDB: Save Enrollment
-
-Frontend->>Backend: Create Order
-
-Backend->>Razorpay: Create Payment Order
-
-Razorpay-->>Frontend: Order Details
-
-Farmer->>Razorpay: Complete Payment
-
-Frontend->>Backend: Verify Payment
-
-Backend->>MongoDB: Update Status
-
-Backend-->>Frontend: Payment Success
+    A --> B --> C --> D --> E
+    E --> F --> G --> H --> I
 ```
 
 ---
 
-# 🛠️ Tech Stack
+## 🛠️ Technology Stack
 
-## Frontend
+### Frontend
 
-* React 19
-* Vite
-* Tailwind CSS
-* Clerk Authentication
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface development |
+| Vite | Frontend build tooling |
+| Tailwind CSS | Styling and responsive UI |
+| Clerk | Farmer authentication |
 
-## Backend
+### Backend
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
+| Technology | Purpose |
+|---|---|
+| Node.js | Server-side runtime |
+| Express.js | Backend framework and REST APIs |
+| MongoDB | Database |
+| Mongoose | Database modeling |
 
-## Security
+### Security & Authentication
 
-* JWT Authentication
-* bcrypt Password Hashing
-* Clerk Verification
+| Technology | Purpose |
+|---|---|
+| Clerk | User authentication |
+| JWT | Admin authentication and authorization |
+| bcrypt | Password hashing |
 
-## Payments
+### Payments & Storage
 
-* Razorpay
-
-## File Storage
-
-* MongoDB GridFS
+| Technology | Purpose |
+|---|---|
+| Razorpay | Online payment processing |
+| MongoDB GridFS | Document storage |
 
 ---
 
-# 📂 Project Structure
+## 📂 Project Structure
 
 ```text
 KisanEdge/
-
+│
 ├── backend/
 │   ├── controller/
 │   ├── middleware/
@@ -203,23 +183,50 @@ KisanEdge/
 
 ---
 
-# 🚀 Getting Started
+## ⚙️ Installation & Setup
 
-## Clone Repository
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas account
+- Clerk account
+- Razorpay account
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/KisanEdge.git
+git clone https://github.com/Nataksha/KisanEdge.git
+cd KisanEdge
 ```
 
-## Backend
+### 2. Setup Backend
 
 ```bash
 cd backend
 npm install
+```
+
+Configure the required environment variables in your backend `.env` file.
+
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+RAZORPAY_KEY_ID=your_razorpay_key
+RAZORPAY_KEY_SECRET=your_razorpay_secret
+```
+
+Use the exact variable names required by your backend code. Configure Clerk credentials and other required settings as well.
+
+Start the backend:
+
+```bash
 npm start
 ```
 
-## Farmer Portal
+### 3. Setup Farmer Portal
+
+Open another terminal:
 
 ```bash
 cd kisan
@@ -227,7 +234,9 @@ npm install
 npm run dev
 ```
 
-## Admin Panel
+### 4. Setup Admin Dashboard
+
+Open another terminal:
 
 ```bash
 cd admin
@@ -235,44 +244,47 @@ npm install
 npm run dev
 ```
 
----
-
-# 🔐 Security Features
-
-* Clerk Authentication
-* JWT Authorization
-* bcrypt Password Hashing
-* Razorpay Signature Verification
-* GridFS Secure File Storage
-* Protected Admin Routes
+The frontend development servers will display their local URLs in the terminal.
 
 ---
 
-# 📸 Screenshots
+## 🔐 Security Features
 
-Add screenshots here:
-<img width="1900" height="921" alt="Screenshot 2026-06-12 205852" src="https://github.com/user-attachments/assets/1bfb4fdf-0869-4c5b-a49d-09c3ce216424" />
-<img width="1907" height="912" alt="Screenshot 2026-06-12 205938" src="https://github.com/user-attachments/assets/3d02a745-eb0d-4c96-a48b-4a1b1bfd6415" />
-<img width="1912" height="912" alt="Screenshot 2026-06-12 205904" src="https://github.com/user-attachments/assets/1004bbdf-17ba-455d-b890-8fa68756b451" />
-<img width="1897" height="927" alt="image" src="https://github.com/user-attachments/assets/88c2a185-1049-48c1-a59a-3f9668e847dc" />
-<img width="1911" height="911" alt="Screenshot 2026-06-12 210443" src="https://github.com/user-attachments/assets/64eefab2-2954-4d6f-9fb8-577b9846d668" />
-
-
----
-
-# 🚀 Future Enhancements
-
-* AI Crop Recommendation System
-* SMS Notifications
-* WhatsApp Integration
-* Mobile Application
-* Regional Language Support
+- Clerk-based farmer authentication.
+- JWT-based admin authentication.
+- bcrypt password hashing.
+- Razorpay payment signature verification.
+- GridFS-based document storage.
+- Protected administrative routes.
+- Environment-based configuration for sensitive credentials.
 
 ---
 
-# 📄 License
+## 🔮 Future Enhancements
+
+- 🤖 AI-powered crop recommendations.
+- 📱 SMS and WhatsApp notifications.
+- 🌐 Regional language support.
+- 📊 Advanced agricultural analytics.
+- 📲 Dedicated mobile application.
+- 🌱 Personalized agricultural advisory services.
+
+---
+
+## 📄 License
 
 This project is licensed under the MIT License.
 
-See the LICENSE file for details.
+See the LICENSE file for more information.
 
+---
+
+<div align="center">
+
+### 🌾 Empowering Farmers Through Technology
+
+**Connecting Farmers | Simplifying Counselling | Enabling Digital Agriculture**
+
+⭐ If you find this project interesting, consider giving it a star!
+
+</div>
